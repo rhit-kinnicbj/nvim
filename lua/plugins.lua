@@ -1,0 +1,6 @@
+return {
+	"folke/which-key.nvim",
+	{ "nvim-tree/nvim-web-devicons", lazy=true },
+	{"norcalli/nvim-colorizer.lua", config = function() require('colorizer').setup() end }
+			
+}
