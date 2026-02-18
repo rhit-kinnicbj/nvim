@@ -27,7 +27,7 @@
 <Down>          cursor-down                     cursor-down cursor_down
 <Left>          cursor-left                     cursor-left cursor_left
 <Right>         cursor-right                    cursor-right cursor_right
-<S-Up>          shift-cursor-up
+ <S-Up>          shift-cursor-up
 <S-Down>        shift-cursor-down
 <S-Left>        shift-cursor-left
 <S-Right>       shift-cursor-right
@@ -93,7 +93,28 @@ map("n", "<F6>", ":resize -2<CR>")
 map("n", "<F7>", ":vertical resize +2<CR>")
 map("n", "<F8>", ":vertical resize -2<CR>")
 
--- Misc
+-- Tree
+local api = require "nvim-tree.api"
 map("n", "<leader><Tab>", ":NvimTreeToggle<CR>")
-map("n", "<S-<Tab>", ":NvimTreeFocus<CR>")
+map("n", "<S-<Tab>>", ":NvimTreeFocus<CR>")
+map("n", "<C-[>", api.tree.change_root_to_parent)
 
+-- FTerm
+map("n","<A-t>", "<CMD>lua require('FTerm').toggle()<CR>")
+map("t","<A-t>", "<CMD>lua require('FTerm').toggle()<CR>")
+
+-- misc
+map("n", "<leader>w", ":w<CR>") --write
+map("n", "<leader>cp", ":w ")  --write to new
+map("n", "<leader>mv", ":!mv % ")  --move curent file
+map("n", "<leader>r", ":source %<CR>") -- reload neovim config
+
+-- from https://github.com/BreadOnPenguins/nvim/
+map("n", "<leader>nn", function() --toggle relative vs absolute line numbers
+	if vim.wo.relativenumber then
+		vim.wo.relativenumber = false
+		vim.wo.number = true
+	else
+		vim.wo.relativenumber = true
+	end
+end)
