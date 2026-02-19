@@ -11,3 +11,18 @@ vim.api.nvim_create_autocmd(
 	}
 )
 
+-- autocmds
+vim.api.nvim_create_autocmd('BufWinEnter', {
+  pattern = { '*.md' },
+  callback = function()
+	  vim.opt.textwidth = 80
+	  vim.opt.autoindent = true
+  end,
+})
+
+vim.api.nvim_create_autocmd({ 'BufWinLeave' }, {
+  pattern = { '*.md' },
+  callback = function()
+   vim.opt.textwidth = 0
+  end,
+})

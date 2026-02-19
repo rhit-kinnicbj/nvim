@@ -6,10 +6,10 @@ return
     ---@type render.md.UserConfig
     opts = {},
 	config = function()
-		require('render-markdown').setup({
-			completitions = { lsp = { enabled = true }},
-			enabled = true,
-			render_modes = {'n', 'c', 'v'},
-		})
+		-- require('render-markdown').setup({
+		-- 	completions = { lsp = { enabled = true }},
+		-- 	enabled = true,
+		-- 	render_modes = {'n', 'c', 'v'},
+		-- })
 	end
 }
