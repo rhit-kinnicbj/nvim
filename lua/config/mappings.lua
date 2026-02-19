@@ -50,8 +50,10 @@
 <t_xx>          key with "xx" entry in termcap
 --]]
 
-local function map(mode, key, cmd)
-	vim.keymap.set(mode, key, cmd, {silent = true, noremap = true})
+local function map(mode, key, cmd, description)
+	local opts = {silent = true, noremap = true}
+	if description then opts.description = description end
+	vim.keymap.set(mode, key, cmd, opts)
 end
 
 -- Set Leader Key
@@ -66,7 +68,7 @@ map("n", "<S-A-l>", "<Cmd>BufferMoveNext<CR>")
 map("n", "<S-A-h>", "<Cmd>BufferMovePrevious<CR>")
 
 map("n", "<leader>q", "<Cmd>BufferClose<CR>")
-map("n", "<leader>Q", "<Cmd>BufferClose!<CR>")
+map("n", "<leader>Q", ":qa<CR>")
 map("n", "<leader>hq", "<Cmd>BufferCloseBuffersLeft<CR>")
 map("n", "<leader>lq", "<Cmd>BufferCloseBuffersRight<CR>")
 map("n", "<leader><A-q>", "<Cmd>BufferRestore<CR>")
@@ -101,6 +103,41 @@ map("n", "<S-<Tab>>", ":NvimTreeFocus<CR>")
 map("n","<leader>t", "<CMD>lua require('FTerm').toggle()<CR>")
 map("t","<Esc>", "<CMD>lua require('FTerm').toggle()<CR>")
 
+
+-- LSP -- help from https://github.com/josean-dev/dev-environment-files/blob/main/.config/nvim/lua/josean/lsp.lua
+vim.api.nvim_create_autocmd("LspAttach", {
+	group= vim.api.nvim_create_augroup("UserLspConfig", {}),
+	callback = function(ev)
+		local opts = { buffer = ev.buf, silent = true }
+
+		opts.desc = "Go to declaration"
+		vim.keymap.set("n", "gR", vim.lsp.buf.declaration, opts)
+
+		opts.desc = "Go to definition"
+		vim.keymap.set("n", "gR", vim.lsp.buf.definition, opts)
+
+		opts.desc = "Show available code actions"
+		vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+
+		opts.desc = "Show line diagnostics"
+		vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
+
+		opts.desc = "Show documentation under cursor"
+		vim.keymap.set("n", "K", "vim.lsp.buf.hover, opts");
+
+		opts.desc = "Go to next diagnostic"
+		vim.keymap.set("n", "<leader>d", function() vim.diagnostic.jump({count = 1, float = true}) end, opts)
+
+		opts.desc = "Go to previous diagnostic"
+		vim.keymap.set("n", "<leader>d", function() vim.diagnostic.jump({count = -1, float = true}) end, opts)
+
+		opts.desc = "Restart LSP"
+		vim.keymap.set("n", "<leader>rs", ":LspRestart<CR>", opts)
+
+		opts.desc = "Smart rename"
+		vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts) -- smart rename
+	end
+})
 -- misc
 map("n", "<leader>w", ":w<CR>") --write
 map("n", "<leader>cp", ":w ")  --write to new

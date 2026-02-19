@@ -13,12 +13,14 @@ local options = {
 	shiftwidth = 4,
 
 	wrap = false,
-	
+
+	winborder = "single",
+
 	--folding
 	foldmethod = "expr",
 	foldlevel = 99, --disable folding, lower #s enable
 	foldexpr = "nvim_treesitter#foldexpr()",
-	
+
 	ignorecase =  true, -- search ignores case
 	smartcase = true, -- dont ignore caps if caps are used 
 }

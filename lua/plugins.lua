@@ -5,4 +5,5 @@ return {
 	"numToStr/FTerm.nvim",
 	"junegunn/fzf",
 	"junegunn/fzf.vim",
+	{ "mason-org/mason.nvim", opts = {} },
 }
