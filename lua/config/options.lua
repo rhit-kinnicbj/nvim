@@ -4,6 +4,7 @@ local options = {
 	cursorline = true,
 	title = true,
 	smoothscroll=true,
+	laststatus=3, --Line between splits
 
 	-- indents and spacing
 	smarttab = true,
