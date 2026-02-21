@@ -13,6 +13,7 @@ local options = {
 	shiftwidth = 4,
 
 	wrap = false,
+	linebreak = true,
 
 	winborder = "single",
 
@@ -23,6 +24,9 @@ local options = {
 
 	ignorecase =  true, -- search ignores case
 	smartcase = true, -- dont ignore caps if caps are used 
+
+	-- for auto-session
+	sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,terminal,localoptions"
 }
 
 
