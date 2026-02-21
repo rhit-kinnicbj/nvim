@@ -9,13 +9,30 @@ local function my_on_attach(bufnr)
 end
 
 return
-{ 
+{
 	"nvim-tree/nvim-tree.lua",
 	config = function()
 		require("nvim-tree").setup({
 			on_attach=my_on_attach,
+			sync_root_with_cwd = true,
+			renderer = {
+				add_trailing = true,
+			},
 		})
 	end,
-	lazy=false
+    cmd = {
+		'NvimTreeOpen',
+		'NvimTreeClose',
+		'NvimTreeToggle',
+		'NvimTreeFocus',
+		'NvimTreeRefresh',
+		'NvimTreeFindFile',
+		'NvimTreeFindFileToggle',
+		'NvimTreeClipboard',
+		'NvimTreeResize',
+		'NvimTreeCollapse',
+		'NvimTreeCollapseKeepBuffers',
+		'NvimTreeHiTest',
+	},
 }
 
